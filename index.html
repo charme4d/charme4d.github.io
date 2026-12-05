@@ -8,7 +8,7 @@
   <meta name="description" content="CHARME4D pairs multi-view RGB video with optical motion capture to evaluate appearance and 3D motion in the same human reconstruction.">
   <title>CHARME4D | Human Appearance and Reference Motion</title>
   <link rel="stylesheet" href="vendor/bulma/bulma.min.css">
-  <link rel="stylesheet" href="styles.css?v=title-alignment">
+  <link rel="stylesheet" href="styles.css?v=abstract-layout">
   <link rel="stylesheet" href="gallery.css?v=title-alignment">
   <script src="project.js?v=page-layout" defer></script>
   <script src="site.js?v=title-alignment" defer></script>
@@ -50,9 +50,6 @@
         <video id="overview-video" width="1382" height="688" src="media/overview.mp4?v=valid" poster="media/overview.webp?v=valid" muted playsinline loop controls preload="metadata" aria-label="Sports4D camera 08 validation footage with yellow projected markers on the left and the corresponding CHARME4DGS rendering on the right."></video>
         <button id="overview-toggle" type="button" aria-controls="overview-video" aria-label="Play overview video" hidden><span aria-hidden="true">Play</span></button>
       </div>
-      <figcaption>
-        <span>RGB + marker projections</span><span>CHARME4DGS rendering</span>
-      </figcaption>
     </figure>
 
     <div class="section paper-body">
@@ -63,7 +60,7 @@
             <section class="paper-section" id="abstract" aria-labelledby="abstract-title">
               <h2 class="title is-4 has-text-centered" id="abstract-title">Abstract</h2>
               <div class="content">
-                <p><strong>CHARME4D</strong> pairs multi-view video of human movement with 3D trajectories from optical motion capture. We use the same 4D reconstruction to render the performer from held-out cameras and predict the paths of markers on their body. Our reference method, <strong>CHARME4DGS</strong>, uses 32 measured marker tracks to guide the Gaussians during fitting. We reserve a separate set of 16 markers for evaluation. On two fast-motion sequences, CHARME4DGS tracks a larger fraction of eligible marker samples than native 4C4D. Across three optimization seeds, the two methods have similar mean full-frame PSNR.</p>
+                <p><strong>CHARME4D</strong> evaluates whether a 4D reconstruction of human movement can reproduce both the performer’s appearance from unseen viewpoints and their motion in 3D. It pairs synchronized multi-view RGB video with optical motion capture, so each reconstruction can be assessed against held-out camera views and measured 3D marker trajectories. Our reference method, <strong>CHARME4DGS</strong>, uses 32 measured marker tracks to constrain Gaussian motion during fitting, with 16 separate markers reserved for evaluation. On two fast-motion sequences, CHARME4DGS returns positions for a larger fraction of eligible marker samples than native 4C4D. The two methods have similar mean full-frame PSNR across three optimization seeds.</p>
               </div>
             </section>
 

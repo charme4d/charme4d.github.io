@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="CHARME4D pairs multi-view RGB video with optical motion capture to evaluate appearance and 3D motion in the same human reconstruction.">
+  <title>CHARME4D | Human Appearance and Reference Motion</title>
+  <link rel="stylesheet" href="vendor/bulma/bulma.min.css">
+  <link rel="stylesheet" href="styles.css?v=title-alignment">
+  <link rel="stylesheet" href="gallery.css?v=title-alignment">
+  <script src="project.js?v=page-layout" defer></script>
+  <script src="site.js?v=title-alignment" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#abstract">Skip to abstract</a>
+  <main id="top">
+    <!-- Publication and viewer layout adapted from VGGT and Nerfies. Credits are in the footer. -->
+    <header class="hero publication-header" aria-labelledby="project-title">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="publication-title title is-4" id="project-title">CHARME4D: Coupling Human Appearance and Reference Motion for Evaluating 4D Reconstruction</h1>
+              <p class="publication-authors">Anonymous authors</p>
+              <p class="publication-venue">CVPR 2027 submission</p>
+              <div class="publication-links" id="project" role="group" aria-label="Publication resources" aria-describedby="resource-status">
+                <span class="link-block">
+                  <a class="button is-normal is-rounded is-dark resource-pill" data-resource="paper" role="link" aria-disabled="true"><span class="icon"><img src="assets/icons/file-pdf.svg" alt=""></span><span>Paper</span></a>
+                </span>
+                <span class="link-block">
+                  <a class="button is-normal is-rounded is-dark resource-pill" data-resource="code" role="link" aria-disabled="true"><span class="icon"><img src="assets/icons/github.svg" alt=""></span><span>GitHub</span></a>
+                </span>
+                <span class="link-block">
+                  <a class="button is-normal is-rounded is-dark resource-pill" data-resource="data" role="link" aria-disabled="true"><span class="icon"><img src="assets/icons/database.svg" alt=""></span><span>Data</span></a>
+                </span>
+                <span class="link-block">
+                  <a class="button is-normal is-rounded is-dark resource-pill" data-resource="license" role="link" aria-disabled="true"><span class="icon"><img src="assets/icons/file-contract.svg" alt=""></span><span>License</span></a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <figure class="overview" aria-label="Recorded and reconstructed motion">
+      <div class="overview-frame">
+        <video id="overview-video" width="1382" height="688" src="media/overview.mp4?v=valid" poster="media/overview.webp?v=valid" muted playsinline loop controls preload="metadata" aria-label="Sports4D camera 08 validation footage with yellow projected markers on the left and the corresponding CHARME4DGS rendering on the right."></video>
+        <button id="overview-toggle" type="button" aria-controls="overview-video" aria-label="Play overview video" hidden><span aria-hidden="true">Play</span></button>
+      </div>
+      <figcaption>
+        <span>RGB + marker projections</span><span>CHARME4DGS rendering</span>
+      </figcaption>
+    </figure>
+
+    <div class="section paper-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column paper-column">
+
+            <section class="paper-section" id="abstract" aria-labelledby="abstract-title">
+              <h2 class="title is-4 has-text-centered" id="abstract-title">Abstract</h2>
+              <div class="content">
+                <p><strong>CHARME4D</strong> pairs multi-view video of human movement with 3D trajectories from optical motion capture. We use the same 4D reconstruction to render the performer from held-out cameras and predict the paths of markers on their body. Our reference method, <strong>CHARME4DGS</strong>, uses 32 measured marker tracks to guide the Gaussians during fitting. We reserve a separate set of 16 markers for evaluation. On two fast-motion sequences, CHARME4DGS tracks a larger fraction of eligible marker samples than native 4C4D. Across three optimization seeds, the two methods have similar mean full-frame PSNR.</p>
+              </div>
+            </section>
+
+            <section class="paper-section" id="method" aria-labelledby="method-title">
+              <h2 class="title is-4 has-text-centered" id="method-title">Method</h2>
+              <div class="content has-text-justified">
+                <p>CHARME4DGS extends 4C4D with a rigid transform for each of 14 body regions. Each Gaussian learns a blend of these transforms and a fixed identity transform. We fit the model to the RGB views and use the support markers to constrain regional motion as well as marker positions and velocities.</p>
+              </div>
+              <figure class="paper-figure architecture">
+                <a class="figure-link" href="assets/charme4dgs-method.webp" data-enlarge="CHARME4DGS architecture" aria-label="Enlarge the method diagram">
+                  <img src="assets/charme4dgs-method.webp" width="1796" height="799" alt="The RGB views and 32 support tracks constrain regional transforms for the Gaussians used to render the performer." loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </section>
+
+            <section class="paper-section" id="films" aria-labelledby="film-title">
+              <h2 class="title is-4" id="film-title">Capture and reconstruction videos</h2>
+              <div class="film-player">
+                <video id="research-video" controls playsinline preload="metadata" aria-label="Capture or reconstruction video"></video>
+                <noscript><p><a href="media/teaser.mp4">Held-out views</a> · <a href="media/orbit.mp4?v=full-orbit">360° bullet time</a> · <a href="media/capture.mp4">Synchronized RGB capture</a> · <a href="media/comparison.mp4">Method comparison</a></p></noscript>
+                <div class="film-picker" role="group" aria-label="Choose a video"></div>
+              </div>
+              <p class="film-error" role="status" hidden>This video could not be played.</p>
+            </section>
+
+            <section class="paper-section" id="dataset" aria-labelledby="visualization-title">
+              <h2 class="title is-4 has-text-centered" id="visualization-title">Qualitative Visualization</h2>
+              <div class="content has-text-justified">
+                <p>We recorded 21 participants across 276 takes with 12 RGB cameras and 18 infrared motion-capture cameras synchronized at 60 Hz. Select a camera to see the same instant from another viewpoint.</p>
+              </div>
+              <figure class="model-viewer-container capture-viewer">
+                <img id="camera-image" src="assets/cameras/00.webp" width="800" height="540" alt="The recorded performer seen from synchronized camera 00." loading="lazy" decoding="async">
+                <figcaption class="model-label" id="camera-caption" aria-live="polite">Camera 00</figcaption>
+              </figure>
+              <div class="thumbnail-container camera-strip" role="group" aria-label="Synchronized RGB views">
+                <button type="button" class="thumbnail camera-thumb" data-camera="00" aria-label="Camera 00" aria-pressed="true" aria-controls="camera-image">
+                  <img src="assets/cameras/00.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="01" aria-label="Camera 01" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/01.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="02" aria-label="Camera 02" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/02.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="03" aria-label="Camera 03" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/03.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="04" aria-label="Camera 04" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/04.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="05" aria-label="Camera 05" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/05.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="06" aria-label="Camera 06" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/06.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="07" aria-label="Camera 07" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/07.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="08" aria-label="Camera 08" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/08.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="09" aria-label="Camera 09" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/09.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="10" aria-label="Camera 10" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/10.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail camera-thumb" data-camera="11" aria-label="Camera 11" aria-pressed="false" aria-controls="camera-image">
+                  <img src="assets/cameras/11.webp" width="160" height="108" alt="" loading="lazy" decoding="async">
+                </button>
+              </div>
+            </section>
+
+            <section class="paper-section" id="results" aria-labelledby="comparison-title">
+              <h2 class="title is-4 has-text-centered" id="comparison-title">Qualitative Comparison</h2>
+              <div class="content has-text-justified">
+                <p>Each example shows a CHARME4DGS rendering, the recorded RGB frame and a baseline rendered from the same camera. The stepping and arm-raise examples come from sequences outside the two used in the quantitative evaluation.</p>
+              </div>
+              <div class="comparison-picker">
+                <label for="comparisonBaselineSelection">Comparison method</label>
+                <span class="select">
+                  <select id="comparisonBaselineSelection" aria-controls="comparison-grid">
+                    <option value="m0" data-input="RGB only">4C4D (M0)</option>
+                    <option value="4dgs" data-input="RGB + MoCap">4D-GS</option>
+                    <option value="dynamic3dgs" data-input="RGB only">Dynamic 3D Gaussians</option>
+                    <option value="m1" data-input="RGB only">4C4D + Regions (M1)</option>
+                    <option value="m2" data-input="RGB + MoCap">4C4D + Support (M2)</option>
+                  </select>
+                </span>
+              </div>
+              <div class="model-container" id="comparison-grid">
+                <figure class="model-wrapper-comparison">
+                  <figcaption><strong class="model-label">CHARME4DGS (M3)</strong><span>RGB + MoCap</span></figcaption>
+                  <a class="figure-link match-frame" href="assets/rope-skipping-m3.webp" data-enlarge="Rope skipping · CHARME4DGS (M3)" aria-label="Enlarge the CHARME4DGS rendering">
+                    <img data-view="m3" src="assets/rope-skipping-m3.webp" width="339" height="452" alt="Rope skipping, rendered by CHARME4DGS." loading="lazy" decoding="async">
+                  </a>
+                </figure>
+                <figure class="model-wrapper-comparison">
+                  <figcaption><strong class="model-label">Recorded RGB</strong></figcaption>
+                  <a class="figure-link match-frame" href="assets/rope-skipping-reference.webp" data-enlarge="Rope skipping · Recorded RGB" aria-label="Enlarge the recorded RGB frame">
+                    <img data-view="reference" src="assets/rope-skipping-reference.webp" width="339" height="452" alt="Recorded RGB frame of rope skipping." loading="lazy" decoding="async">
+                  </a>
+                </figure>
+                <figure class="model-wrapper-comparison">
+                  <figcaption><strong class="model-label" id="baseline-name">4C4D (M0)</strong><span id="baseline-input">RGB only</span></figcaption>
+                  <a class="figure-link match-frame" href="assets/rope-skipping-m0.webp" data-enlarge="Rope skipping · 4C4D (M0)" aria-label="Enlarge the baseline rendering">
+                    <img data-view="baseline" src="assets/rope-skipping-m0.webp" width="339" height="452" alt="Rope skipping, rendered by 4C4D (M0)." loading="lazy" decoding="async">
+                  </a>
+                </figure>
+              </div>
+              <div class="thumbnail-container activity-strip" role="group" aria-label="Compare activities">
+                <button type="button" class="thumbnail activity-thumb" data-activity="rope-skipping" aria-label="Rope skipping" aria-pressed="true" aria-controls="comparison-grid">
+                  <img src="assets/rope-skipping-reference.webp" width="339" height="452" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail activity-thumb" data-activity="stepping" aria-label="Stepping" aria-pressed="false" aria-controls="comparison-grid">
+                  <img src="assets/stepping-reference.webp" width="363" height="484" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail activity-thumb" data-activity="standing-jump" aria-label="Standing long jump" aria-pressed="false" aria-controls="comparison-grid">
+                  <img src="assets/standing-jump-reference.webp" width="318" height="424" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail activity-thumb" data-activity="arm-raises" aria-label="Arm raises" aria-pressed="false" aria-controls="comparison-grid">
+                  <img src="assets/arm-raises-reference.webp" width="558" height="744" alt="" loading="lazy" decoding="async">
+                </button>
+              </div>
+              <p class="sr-only" id="activity-label" aria-live="polite">Rope skipping. Baseline 4C4D (M0).</p>
+              <p class="comparison-message" id="comparison-message" role="status" hidden>This comparison could not be loaded. Please select the example again.</p>
+            </section>
+
+            <section class="paper-section citation" id="citation" aria-labelledby="citation-title">
+              <div class="citation-heading">
+                <h2 class="title is-4" id="citation-title">BibTeX</h2>
+                <button class="button is-small" id="copy-bibtex" type="button" hidden>Copy BibTeX</button>
+              </div>
+              <pre><code id="bibtex">@unpublished{charme4d,
+  title = {{CHARME4D}: Coupling Human Appearance and Reference Motion
+           for Evaluating 4D Reconstruction},
+  author = {{Anonymous}},
+  note = {Anonymous manuscript submitted to CVPR 2027}
+}</code></pre>
+              <p class="sr-only" id="copy-status" role="status"></p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer site-footer">
+    <div class="container is-max-desktop">
+      <p class="resource-status" id="resource-status">Publication resource links are pending release.</p>
+      <p>Page template adapted from <a href="https://github.com/vgg-t/vgg-t.github.io">VGGT</a> and <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>. The adapted template is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </div>
+  </footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-title">
+    <div class="dialog-heading"><h2 id="figure-dialog-title"></h2><button class="button is-small" type="button" id="close-figure">Close</button></div>
+    <img id="enlarged-figure" alt="">
+  </dialog>
+</body>
+</html>

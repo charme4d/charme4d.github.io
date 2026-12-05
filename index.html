@@ -60,7 +60,7 @@
             <section class="paper-section" id="abstract" aria-labelledby="abstract-title">
               <h2 class="title is-4 has-text-centered" id="abstract-title">Abstract</h2>
               <div class="content">
-                <p><strong>CHARME4D</strong> evaluates whether a 4D reconstruction of human movement can reproduce both the performer’s appearance from unseen viewpoints and their motion in 3D. It pairs synchronized multi-view RGB video with optical motion capture, so each reconstruction can be assessed against held-out camera views and measured 3D marker trajectories. Our reference method, <strong>CHARME4DGS</strong>, uses 32 measured marker tracks to constrain Gaussian motion during fitting, with 16 separate markers reserved for evaluation. On two fast-motion sequences, CHARME4DGS returns positions for a larger fraction of eligible marker samples than native 4C4D. The two methods have similar mean full-frame PSNR across three optimization seeds.</p>
+                <p>Evaluating a 4D reconstruction of human movement requires reference data for both appearance and motion. We introduce <strong>CHARME4D</strong>, a benchmark that pairs synchronized multi-view RGB video with optical motion capture. From the same fitted reconstruction, we render held-out camera views and predict the 3D trajectories of 16 held-out markers. Our reference method, <strong>CHARME4DGS</strong>, extends 4C4D with regional Gaussian motion guided by 32 measured marker tracks. On two fast-motion sequences, CHARME4DGS tracks a larger share of held-out marker samples than native 4C4D and achieves comparable full-frame PSNR.</p>
               </div>
             </section>
 

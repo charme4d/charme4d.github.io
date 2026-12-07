@@ -2,9 +2,8 @@
 window.CHARME4D = {
   resources: {
     paper: "",
-    code: "https://github.com/BIT-MSense/CHARME4D",
-    data: "",
-    license: "",
+    code: "https://github.com/BIT-MSense/CHARME4D/tree/main/code",
+    data: "https://github.com/BIT-MSense/CHARME4D/tree/main/data",
   },
   videos: {
     teaser: {
@@ -16,8 +15,8 @@ window.CHARME4D = {
     orbit: {
       label: "360° bullet time",
       title: "Standing long jump in bullet time",
-      src: "media/orbit.mp4?v=full-orbit",
-      poster: "media/orbit.webp?v=full-orbit",
+      src: "media/orbit.mp4?v=frozen-turn",
+      poster: "media/orbit.webp?v=frozen-turn",
     },
     capture: {
       label: "Synchronized RGB capture",

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css?v=abstract-layout">
   <link rel="stylesheet" href="gallery.css?v=title-alignment">
   <script src="project.js?v=resources-frozen-turn" defer></script>
-  <script src="site.js?v=title-alignment" defer></script>
+  <script src="site.js?v=selected-frame" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#abstract">Skip to abstract</a>
@@ -24,7 +24,6 @@
             <div class="column has-text-centered">
               <h1 class="publication-title title is-4" id="project-title">CHARME4D: Coupling Human Appearance and Reference Motion for Evaluating 4D Reconstruction</h1>
               <p class="publication-authors">Anonymous authors</p>
-              <p class="publication-venue">CVPR 2027 submission</p>
               <div class="publication-links" id="project" role="group" aria-label="Publication resources" aria-describedby="resource-status">
                 <span class="link-block">
                   <a class="button is-normal is-rounded is-dark resource-pill" data-resource="paper" role="link" aria-disabled="true"><span class="icon"><img src="assets/icons/file-pdf.svg" alt=""></span><span>Paper</span></a>
@@ -142,35 +141,38 @@
                 <span class="select">
                   <select id="comparisonBaselineSelection" aria-controls="comparison-grid">
                     <option value="m0" data-input="RGB only">4C4D (M0)</option>
-                    <option value="4dgs" data-input="RGB + MoCap">4D-GS</option>
-                    <option value="dynamic3dgs" data-input="RGB only">Dynamic 3D Gaussians</option>
-                    <option value="m1" data-input="RGB only">4C4D + Regions (M1)</option>
-                    <option value="m2" data-input="RGB + MoCap">4C4D + Support (M2)</option>
+                    <option value="4dgs" data-input="RGB + MoCap" disabled>4D-GS</option>
+                    <option value="dynamic3dgs" data-input="RGB only" disabled>Dynamic 3D Gaussians</option>
+                    <option value="m1" data-input="RGB only" disabled>4C4D + Regions (M1)</option>
+                    <option value="m2" data-input="RGB + MoCap" disabled>4C4D + Support (M2)</option>
                   </select>
                 </span>
               </div>
               <div class="model-container" id="comparison-grid">
                 <figure class="model-wrapper-comparison">
                   <figcaption><strong class="model-label">CHARME4DGS (M3)</strong><span>RGB + MoCap</span></figcaption>
-                  <a class="figure-link match-frame" href="assets/rope-skipping-m3.webp" data-enlarge="Rope skipping · CHARME4DGS (M3)" aria-label="Enlarge the CHARME4DGS rendering">
-                    <img data-view="m3" src="assets/rope-skipping-m3.webp" width="339" height="452" alt="Rope skipping, rendered by CHARME4DGS." loading="lazy" decoding="async">
+                  <a class="figure-link match-frame" href="assets/rope-skipping-selected-m3.webp" data-enlarge="Rope skipping · Camera 10 · Frame 261 · CHARME4DGS (M3)" aria-label="Enlarge the CHARME4DGS rendering">
+                    <img data-view="m3" src="assets/rope-skipping-selected-m3.webp" width="180" height="240" alt="Rope skipping at camera 10, frame 261, rendered by CHARME4DGS." loading="lazy" decoding="async">
                   </a>
                 </figure>
                 <figure class="model-wrapper-comparison">
                   <figcaption><strong class="model-label">Recorded RGB</strong></figcaption>
-                  <a class="figure-link match-frame" href="assets/rope-skipping-reference.webp" data-enlarge="Rope skipping · Recorded RGB" aria-label="Enlarge the recorded RGB frame">
-                    <img data-view="reference" src="assets/rope-skipping-reference.webp" width="339" height="452" alt="Recorded RGB frame of rope skipping." loading="lazy" decoding="async">
+                  <a class="figure-link match-frame" href="assets/rope-skipping-selected-reference.webp" data-enlarge="Rope skipping · Camera 10 · Frame 261 · Recorded RGB" aria-label="Enlarge the recorded RGB frame">
+                    <img data-view="reference" src="assets/rope-skipping-selected-reference.webp" width="180" height="240" alt="Recorded RGB of rope skipping at camera 10, frame 261." loading="lazy" decoding="async">
                   </a>
                 </figure>
                 <figure class="model-wrapper-comparison">
                   <figcaption><strong class="model-label" id="baseline-name">4C4D (M0)</strong><span id="baseline-input">RGB only</span></figcaption>
-                  <a class="figure-link match-frame" href="assets/rope-skipping-m0.webp" data-enlarge="Rope skipping · 4C4D (M0)" aria-label="Enlarge the baseline rendering">
-                    <img data-view="baseline" src="assets/rope-skipping-m0.webp" width="339" height="452" alt="Rope skipping, rendered by 4C4D (M0)." loading="lazy" decoding="async">
+                  <a class="figure-link match-frame" href="assets/rope-skipping-selected-m0.webp" data-enlarge="Rope skipping · Camera 10 · Frame 261 · 4C4D (M0)" aria-label="Enlarge the baseline rendering">
+                    <img data-view="baseline" src="assets/rope-skipping-selected-m0.webp" width="180" height="240" alt="Rope skipping at camera 10, frame 261, rendered by 4C4D (M0)." loading="lazy" decoding="async">
                   </a>
                 </figure>
               </div>
               <div class="thumbnail-container activity-strip" role="group" aria-label="Compare activities">
-                <button type="button" class="thumbnail activity-thumb" data-activity="rope-skipping" aria-label="Rope skipping" aria-pressed="true" aria-controls="comparison-grid">
+                <button type="button" class="thumbnail activity-thumb" data-activity="rope-skipping-selected" data-baseline="m0" aria-label="Rope skipping, camera 10, frame 261" aria-pressed="true" aria-controls="comparison-grid">
+                  <img src="assets/rope-skipping-selected-reference.webp" width="180" height="240" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="thumbnail activity-thumb" data-activity="rope-skipping" aria-label="Rope skipping" aria-pressed="false" aria-controls="comparison-grid">
                   <img src="assets/rope-skipping-reference.webp" width="339" height="452" alt="" loading="lazy" decoding="async">
                 </button>
                 <button type="button" class="thumbnail activity-thumb" data-activity="stepping" aria-label="Stepping" aria-pressed="false" aria-controls="comparison-grid">
@@ -183,7 +185,7 @@
                   <img src="assets/arm-raises-reference.webp" width="558" height="744" alt="" loading="lazy" decoding="async">
                 </button>
               </div>
-              <p class="sr-only" id="activity-label" aria-live="polite">Rope skipping. Baseline 4C4D (M0).</p>
+              <p class="sr-only" id="activity-label" aria-live="polite">Rope skipping, camera 10, frame 261. Baseline 4C4D (M0).</p>
               <p class="comparison-message" id="comparison-message" role="status" hidden>This comparison could not be loaded. Please select the example again.</p>
             </section>
 
@@ -195,8 +197,7 @@
               <pre><code id="bibtex">@unpublished{charme4d,
   title = {{CHARME4D}: Coupling Human Appearance and Reference Motion
            for Evaluating 4D Reconstruction},
-  author = {{Anonymous}},
-  note = {Anonymous manuscript submitted to CVPR 2027}
+  author = {{Anonymous}}
 }</code></pre>
               <p class="sr-only" id="copy-status" role="status"></p>
             </section>

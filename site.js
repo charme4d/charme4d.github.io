@@ -52,6 +52,14 @@ let displayedActivity = selectedActivity;
 let displayedBaseline = baselineSelect.value;
 let revision = 0;
 
+function updateBaselineOptions(activity) {
+  const requiredBaseline = activity.dataset.baseline;
+  for (const option of baselineSelect.options) {
+    option.disabled = Boolean(requiredBaseline && option.value !== requiredBaseline);
+  }
+  if (requiredBaseline) baselineSelect.value = requiredBaseline;
+}
+
 async function updateComparison() {
   const request = ++revision;
   const button = selectedActivity;
@@ -91,6 +99,7 @@ async function updateComparison() {
     if (request !== revision) return;
     selectedActivity = displayedActivity;
     markThumbnail(activityStrip, displayedActivity);
+    updateBaselineOptions(displayedActivity);
     baselineSelect.value = displayedBaseline;
     comparisonMessage.hidden = false;
   } finally {
@@ -100,6 +109,7 @@ async function updateComparison() {
 
 bindThumbnailStrip(activityStrip, (button) => {
   selectedActivity = button;
+  updateBaselineOptions(button);
   updateComparison();
 });
 baselineSelect.addEventListener("change", updateComparison);

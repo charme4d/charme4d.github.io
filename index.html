@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css?v=abstract-layout">
   <link rel="stylesheet" href="gallery.css?v=title-alignment">
   <script src="project.js?v=resources-frozen-turn" defer></script>
-  <script src="site.js?v=selected-frame" defer></script>
+  <script src="site.js?v=full-baselines" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#abstract">Skip to abstract</a>
@@ -141,36 +141,36 @@
                 <span class="select">
                   <select id="comparisonBaselineSelection" aria-controls="comparison-grid">
                     <option value="m0" data-input="RGB only">4C4D (M0)</option>
-                    <option value="4dgs" data-input="RGB + MoCap" disabled>4D-GS</option>
-                    <option value="dynamic3dgs" data-input="RGB only" disabled>Dynamic 3D Gaussians</option>
-                    <option value="m1" data-input="RGB only" disabled>4C4D + Regions (M1)</option>
-                    <option value="m2" data-input="RGB + MoCap" disabled>4C4D + Support (M2)</option>
+                    <option value="4dgs" data-input="RGB + MoCap">4D-GS</option>
+                    <option value="dynamic3dgs" data-input="RGB only">Dynamic 3D Gaussians</option>
+                    <option value="m1" data-input="RGB only">4C4D + Regions (M1)</option>
+                    <option value="m2" data-input="RGB + MoCap">4C4D + Support (M2)</option>
                   </select>
                 </span>
               </div>
               <div class="model-container" id="comparison-grid">
                 <figure class="model-wrapper-comparison">
                   <figcaption><strong class="model-label">CHARME4DGS (M3)</strong><span>RGB + MoCap</span></figcaption>
-                  <a class="figure-link match-frame" href="assets/rope-skipping-selected-m3.webp" data-enlarge="Rope skipping · Camera 10 · Frame 261 · CHARME4DGS (M3)" aria-label="Enlarge the CHARME4DGS rendering">
-                    <img data-view="m3" src="assets/rope-skipping-selected-m3.webp" width="180" height="240" alt="Rope skipping at camera 10, frame 261, rendered by CHARME4DGS." loading="lazy" decoding="async">
+                  <a class="figure-link match-frame" href="assets/rope-skipping-frame325-m3.webp" data-enlarge="Rope skipping · Camera 10 · Frame 325 · CHARME4DGS (M3)" aria-label="Enlarge the CHARME4DGS rendering">
+                    <img data-view="m3" src="assets/rope-skipping-frame325-m3.webp" width="180" height="240" alt="Rope skipping at camera 10, frame 325, rendered by CHARME4DGS." loading="lazy" decoding="async">
                   </a>
                 </figure>
                 <figure class="model-wrapper-comparison">
                   <figcaption><strong class="model-label">Recorded RGB</strong></figcaption>
-                  <a class="figure-link match-frame" href="assets/rope-skipping-selected-reference.webp" data-enlarge="Rope skipping · Camera 10 · Frame 261 · Recorded RGB" aria-label="Enlarge the recorded RGB frame">
-                    <img data-view="reference" src="assets/rope-skipping-selected-reference.webp" width="180" height="240" alt="Recorded RGB of rope skipping at camera 10, frame 261." loading="lazy" decoding="async">
+                  <a class="figure-link match-frame" href="assets/rope-skipping-frame325-reference.webp" data-enlarge="Rope skipping · Camera 10 · Frame 325 · Recorded RGB" aria-label="Enlarge the recorded RGB frame">
+                    <img data-view="reference" src="assets/rope-skipping-frame325-reference.webp" width="180" height="240" alt="Recorded RGB of rope skipping at camera 10, frame 325." loading="lazy" decoding="async">
                   </a>
                 </figure>
                 <figure class="model-wrapper-comparison">
                   <figcaption><strong class="model-label" id="baseline-name">4C4D (M0)</strong><span id="baseline-input">RGB only</span></figcaption>
-                  <a class="figure-link match-frame" href="assets/rope-skipping-selected-m0.webp" data-enlarge="Rope skipping · Camera 10 · Frame 261 · 4C4D (M0)" aria-label="Enlarge the baseline rendering">
-                    <img data-view="baseline" src="assets/rope-skipping-selected-m0.webp" width="180" height="240" alt="Rope skipping at camera 10, frame 261, rendered by 4C4D (M0)." loading="lazy" decoding="async">
+                  <a class="figure-link match-frame" href="assets/rope-skipping-frame325-m0.webp" data-enlarge="Rope skipping · Camera 10 · Frame 325 · 4C4D (M0)" aria-label="Enlarge the baseline rendering">
+                    <img data-view="baseline" src="assets/rope-skipping-frame325-m0.webp" width="180" height="240" alt="Rope skipping at camera 10, frame 325, rendered by 4C4D (M0)." loading="lazy" decoding="async">
                   </a>
                 </figure>
               </div>
               <div class="thumbnail-container activity-strip" role="group" aria-label="Compare activities">
-                <button type="button" class="thumbnail activity-thumb" data-activity="rope-skipping-selected" data-baseline="m0" aria-label="Rope skipping, camera 10, frame 261" aria-pressed="true" aria-controls="comparison-grid">
-                  <img src="assets/rope-skipping-selected-reference.webp" width="180" height="240" alt="" loading="lazy" decoding="async">
+                <button type="button" class="thumbnail activity-thumb" data-activity="rope-skipping-frame325" aria-label="Rope skipping, camera 10, frame 325" aria-pressed="true" aria-controls="comparison-grid">
+                  <img src="assets/rope-skipping-frame325-reference.webp" width="180" height="240" alt="" loading="lazy" decoding="async">
                 </button>
                 <button type="button" class="thumbnail activity-thumb" data-activity="rope-skipping" aria-label="Rope skipping" aria-pressed="false" aria-controls="comparison-grid">
                   <img src="assets/rope-skipping-reference.webp" width="339" height="452" alt="" loading="lazy" decoding="async">
@@ -185,7 +185,7 @@
                   <img src="assets/arm-raises-reference.webp" width="558" height="744" alt="" loading="lazy" decoding="async">
                 </button>
               </div>
-              <p class="sr-only" id="activity-label" aria-live="polite">Rope skipping, camera 10, frame 261. Baseline 4C4D (M0).</p>
+              <p class="sr-only" id="activity-label" aria-live="polite">Rope skipping, camera 10, frame 325. Baseline 4C4D (M0).</p>
               <p class="comparison-message" id="comparison-message" role="status" hidden>This comparison could not be loaded. Please select the example again.</p>
             </section>
 
